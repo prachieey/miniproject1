@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CryptoVerse - Smart Currency & Crypto Exchange Dashboard. Secure login page.">
+  <title>CryptoVerse - Login</title>
+  <!-- Google Fonts for Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background elements for glassmorphic depth -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+
+  <!-- Theme Toggle Bar -->
+  <div class="top-bar">
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+      <!-- Sun Icon -->
+      <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <!-- Moon Icon -->
+      <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <main class="login-container">
+    <div class="glass-card login-card">
+      <div class="brand-section">
+        <!-- CryptoVerse SVG Logo -->
+        <div class="logo-wrapper">
+          <svg class="logo-svg" viewBox="0 0 64 64" width="48" height="48">
+            <defs>
+              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="50%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <!-- Outer Hexagon -->
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="url(#logo-grad)" stroke-width="3" />
+            <!-- Inner Rotating Globe Lines -->
+            <circle cx="32" cy="32" r="18" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-dasharray="4 2" />
+            <path d="M20,32 Q32,20 44,32 Q32,44 20,32 Z" fill="none" stroke="url(#logo-grad)" stroke-width="1.5" />
+            <!-- Core Star -->
+            <polygon points="32,22 35,29 42,32 35,35 32,42 29,35 22,32 29,29" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <h1 class="brand-name">CryptoVerse</h1>
+        <p class="brand-subtitle">Smart Currency & Crypto Exchange</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <!-- Username Input -->
+        <div class="input-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="username" placeholder="Enter username..." required autocomplete="username">
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="password" placeholder="Enter password..." required autocomplete="current-password">
+          </div>
+        </div>
+
+        <!-- Feedback Messages -->
+        <div id="error-msg" class="feedback-msg error" aria-live="polite" hidden></div>
+
+        <!-- Login Button -->
+        <button type="submit" id="login-btn" class="btn btn-primary">
+          <span class="btn-text">Sign In</span>
+          <!-- Loading Spinner inside button -->
+          <svg class="spinner-btn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-dasharray="10 5" stroke-width="3" hidden>
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="login-footer">
+    <p>&copy; 2026 CryptoVerse. All rights reserved.</p>
+  </footer>
+
+  <!-- Login Application Script -->
+  <script src="login.js"></script>
+</body>
+</html>

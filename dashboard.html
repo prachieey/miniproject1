@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CryptoVerse Dashboard - Real-time currency conversion and crypto tracking.">
+  <title>CryptoVerse - Dashboard</title>
+  <!-- Google Fonts for Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Ambient background elements for glassmorphic depth -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+
+  <!-- Navigation Header -->
+  <header class="dashboard-header glass-card">
+    <div class="header-left">
+      <!-- CryptoVerse Logo -->
+      <div class="logo-wrapper small">
+        <svg class="logo-svg" viewBox="0 0 64 64" width="36" height="36">
+          <defs>
+            <linearGradient id="logo-grad-dash" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="50%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="url(#logo-grad-dash)" stroke-width="3" />
+          <circle cx="32" cy="32" r="18" fill="none" stroke="url(#logo-grad-dash)" stroke-width="2" stroke-dasharray="4 2" />
+          <polygon points="32,22 35,29 42,32 35,35 32,42 29,35 22,32 29,29" fill="url(#logo-grad-dash)" />
+        </svg>
+      </div>
+      <span class="header-brand">CryptoVerse</span>
+    </div>
+
+    <div class="header-right">
+      <span class="welcome-text" id="welcome-msg">Welcome, <strong id="username-display">Guest</strong></span>
+      
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="theme-toggle-btn icon-btn" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Logout Button -->
+      <button id="logout-btn" class="btn btn-secondary btn-logout">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+        </svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dashboard Content Layout -->
+  <main class="dashboard-container">
+
+    <!-- TOP SECTION: CONVERTERS -->
+    <div class="converters-section">
+      
+      <!-- 1. Fiat Currency Converter Card -->
+      <section class="glass-card converter-card" id="fiat-converter-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <svg class="card-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <h2>Currency Converter</h2>
+          </div>
+          <!-- Favorite Save Button -->
+          <button id="fiat-fav-btn" class="icon-btn fav-btn" aria-label="Add to Favorites" title="Save to Favorites">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="card-body">
+          <div class="converter-form">
+            <!-- Amount Input -->
+            <div class="input-field">
+              <label for="fiat-amount">Amount</label>
+              <input type="number" id="fiat-amount" value="1" min="0.01" step="any" placeholder="Enter amount...">
+            </div>
+
+            <!-- Currency Selectors -->
+            <div class="selection-grid">
+              <div class="input-field">
+                <label for="fiat-from">From</label>
+                <select id="fiat-from">
+                  <option value="USD" selected>USD - US Dollar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="GBP">GBP - British Pound</option>
+                  <option value="INR">INR - Indian Rupee</option>
+                  <option value="AUD">AUD - Australian Dollar</option>
+                  <option value="CAD">CAD - Canadian Dollar</option>
+                  <option value="JPY">JPY - Japanese Yen</option>
+                  <option value="CNY">CNY - Chinese Yuan</option>
+                  <option value="AED">AED - UAE Dirham</option>
+                </select>
+              </div>
+
+              <!-- Swap Button -->
+              <button id="fiat-swap-btn" class="swap-btn-circular" aria-label="Swap Currencies" title="Swap Currencies">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"></path>
+                </svg>
+              </button>
+
+              <div class="input-field">
+                <label for="fiat-to">To</label>
+                <select id="fiat-to">
+                  <option value="USD">USD - US Dollar</option>
+                  <option value="EUR" selected>EUR - Euro</option>
+                  <option value="GBP">GBP - British Pound</option>
+                  <option value="INR">INR - Indian Rupee</option>
+                  <option value="AUD">AUD - Australian Dollar</option>
+                  <option value="CAD">CAD - Canadian Dollar</option>
+                  <option value="JPY">JPY - Japanese Yen</option>
+                  <option value="CNY">CNY - Chinese Yuan</option>
+                  <option value="AED">AED - UAE Dirham</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action Button & Loader -->
+            <div class="action-row">
+              <button id="fiat-convert-btn" class="btn btn-primary btn-full">Convert</button>
+            </div>
+
+            <!-- Results Card -->
+            <div id="fiat-result-card" class="result-display-panel" hidden>
+              <div class="result-loading" id="fiat-loader" hidden>
+                <div class="shimmer-spinner"></div>
+              </div>
+              <div class="result-content" id="fiat-result-content">
+                <p class="conversion-formula"><span id="fiat-res-input">1.00 USD</span> =</p>
+                <h3 class="conversion-total" id="fiat-res-value">0.92 EUR</h3>
+                <p class="conversion-update">Last updated: <span id="fiat-res-time">N/A</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Crypto Currency Converter Card -->
+      <section class="glass-card converter-card" id="crypto-converter-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <svg class="card-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <h2>Crypto Exchange</h2>
+          </div>
+          <!-- Favorite Save Button -->
+          <button id="crypto-fav-btn" class="icon-btn fav-btn" aria-label="Add to Favorites" title="Save to Favorites">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="card-body">
+          <div class="converter-form">
+            <!-- Amount Input -->
+            <div class="input-field">
+              <label for="crypto-amount">Crypto Amount</label>
+              <input type="number" id="crypto-amount" value="1" min="0.000001" step="any" placeholder="Enter amount...">
+            </div>
+
+            <!-- Selectors -->
+            <div class="selection-grid-crypto">
+              <div class="input-field">
+                <label for="crypto-from">From (Cryptocurrency)</label>
+                <select id="crypto-from">
+                  <option value="bitcoin" data-symbol="BTC" selected>BTC - Bitcoin</option>
+                  <option value="ethereum" data-symbol="ETH">ETH - Ethereum</option>
+                  <option value="solana" data-symbol="SOL">SOL - Solana</option>
+                  <option value="dogecoin" data-symbol="DOGE">DOGE - Dogecoin</option>
+                  <option value="tether" data-symbol="USDT">USDT - Tether</option>
+                </select>
+              </div>
+
+              <div class="input-field">
+                <label for="crypto-to">To (Fiat Currency)</label>
+                <select id="crypto-to">
+                  <option value="usd" selected>USD - US Dollar</option>
+                  <option value="eur">EUR - Euro</option>
+                  <option value="gbp">GBP - British Pound</option>
+                  <option value="inr">INR - Indian Rupee</option>
+                  <option value="jpy">JPY - Japanese Yen</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action Button & Loader -->
+            <div class="action-row">
+              <button id="crypto-convert-btn" class="btn btn-primary btn-full">Convert & Check Rate</button>
+            </div>
+
+            <!-- Results Card -->
+            <div id="crypto-result-card" class="result-display-panel" hidden>
+              <div class="result-loading" id="crypto-loader" hidden>
+                <div class="shimmer-spinner"></div>
+              </div>
+              <div class="result-content" id="crypto-result-content">
+                <div class="crypto-rates-banner">
+                  <span class="rate-badge">Current unit price: <span id="crypto-unit-price">N/A</span></span>
+                </div>
+                <p class="conversion-formula"><span id="crypto-res-input">1.00 BTC</span> =</p>
+                <h3 class="conversion-total" id="crypto-res-value">0.00 USD</h3>
+                <p class="conversion-update">Last fetched: <span id="crypto-res-time">N/A</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- LOWER SECTION: DATA GRID -->
+    <div class="dashboard-data-grid">
+      
+      <!-- 3. Historical Price Chart -->
+      <section class="glass-card chart-card">
+        <div class="card-header chart-header-row">
+          <div class="card-title-group">
+            <svg class="card-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <h2>7-Day Historical Trend</h2>
+          </div>
+          
+          <div class="chart-controls">
+            <!-- Selector to choose coin for chart -->
+            <select id="chart-crypto-select" class="select-small">
+              <option value="bitcoin" selected>Bitcoin (BTC)</option>
+              <option value="ethereum">Ethereum (ETH)</option>
+              <option value="solana">Solana (SOL)</option>
+              <option value="dogecoin">Dogecoin (DOGE)</option>
+              <option value="tether">Tether (USDT)</option>
+            </select>
+
+            <select id="chart-fiat-select" class="select-small">
+              <option value="usd" selected>USD</option>
+              <option value="eur">EUR</option>
+              <option value="gbp">GBP</option>
+              <option value="inr">INR</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-body chart-body">
+          <div class="chart-loading-overlay" id="chart-loader" hidden>
+            <div class="shimmer-spinner"></div>
+            <p>Loading historical chart data...</p>
+          </div>
+          <!-- Chart.js Target Canvas -->
+          <div class="canvas-wrapper">
+            <canvas id="crypto-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar Column: Favorites and History -->
+      <div class="sidebar-panels">
+        
+        <!-- 4. Saved Favorites Panel -->
+        <section class="glass-card side-card" id="favorites-panel">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-title-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <h2>Favorite Pairs</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="panel-helper-text" id="favs-empty-msg">No favorite pairs saved yet.</p>
+            <ul class="favorites-list" id="favorites-list">
+              <!-- Dynamically populated favorited pairs -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- 5. History Panel -->
+        <section class="glass-card side-card" id="history-panel">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-title-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <h2>Recent Conversions</h2>
+            </div>
+            <button id="clear-history-btn" class="text-btn" title="Clear All History">Clear</button>
+          </div>
+          <div class="card-body">
+            <p class="panel-helper-text" id="history-empty-msg">No conversions recorded.</p>
+            <ul class="history-list" id="history-list">
+              <!-- Dynamically populated list of last 10 actions -->
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- Error/Notice Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+  </main>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2026 CryptoVerse Dashboard. Market data provided by CoinGecko & free Exchange Rates APIs.</p>
+  </footer>
+
+  <!-- Application logic script -->
+  <script src="dashboard.js"></script>
+</body>
+</html>
